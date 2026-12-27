@@ -1,0 +1,39 @@
+@model BeslemeNoktasi
+@{
+    ViewData["Title"] = "Noktayı Sil";
+    var beslemeSayisi = (int)(ViewBag.BeslemeSayisi ?? 0);
+}
+
+<p class="breadcrumb">@Html.ActionLink("← " + Model.Ad, "Detay", "BeslemeNoktasi", new { id = Model.Id })</p>
+
+<div class="page-header">
+    <h1>🗑️ Besleme Noktasını Sil</h1>
+    <p class="muted">Bu işlem geri alınamaz. Kayıt veritabanından kalıcı olarak silinir.</p>
+</div>
+
+<div class="form-layout">
+    <section class="form-card delete-panel">
+        <h2>@Model.Ad</h2>
+        <p class="muted">📍 @Model.Ilce · @Model.Adres</p>
+        <dl class="info-list">
+            <dt>Kayıt No</dt><dd>#@Model.Id</dd>
+            <dt>Tür</dt><dd>@Model.Tur.GorunenAd()</dd>
+            <dt>Ekleyen</dt><dd>@Model.EkleyenGonullu</dd>
+            <dt>Eklenme</dt><dd>@Model.EklenmeTarihi.ToString("dd.MM.yyyy HH:mm")</dd>
+            <dt>Check-in</dt><dd>@beslemeSayisi kayıt</dd>
+        </dl>
+
+        @if (beslemeSayisi > 0)
+        {
+            <p class="delete-warning">Bu noktaya ait @beslemeSayisi check-in kaydı da silinecek.</p>
+        }
+
+        @using (Html.BeginForm("Sil", "BeslemeNoktasi", new { id = Model.Id }, FormMethod.Post, true, null))
+        {
+            <div class="form-actions">
+                @Html.ActionLink("Vazgeç", "Detay", "BeslemeNoktasi", new { id = Model.Id }, new { @class = "btn btn-outline" })
+                <button type="submit" class="btn btn-danger">Evet, Sil</button>
+            </div>
+        }
+    </section>
+</div>

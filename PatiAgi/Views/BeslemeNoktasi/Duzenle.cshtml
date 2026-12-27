@@ -1,0 +1,67 @@
+@model BeslemeNoktasi
+@{
+    ViewData["Title"] = "Noktayı Düzenle";
+}
+
+<p class="breadcrumb">@Html.ActionLink("← " + Model.Ad, "Detay", "BeslemeNoktasi", new { id = Model.Id })</p>
+
+<div class="page-header">
+    <h1>✏️ Besleme Noktasını Düzenle</h1>
+    <p class="muted">Kaydettiğin değişiklikler veritabanında hemen güncellenir.</p>
+</div>
+
+<div class="form-layout">
+    @using (Html.BeginForm("Duzenle", "BeslemeNoktasi", new { id = Model.Id }, FormMethod.Post, true, new { @class = "form-card" }))
+    {
+        @Html.ValidationSummary(true, "", new { @class = "validation-summary" })
+        @Html.HiddenFor(m => m.Id)
+
+        <div class="form-row">
+            <div class="form-group">
+                @Html.LabelFor(m => m.Ad)
+                @Html.TextBoxFor(m => m.Ad, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Ad, "", new { @class = "field-error" })
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(m => m.Ilce)
+                @Html.DropDownListFor(m => m.Ilce, (SelectList)ViewBag.Ilceler, "İlçe seçiniz", new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Ilce, "", new { @class = "field-error" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.Adres)
+            @Html.TextBoxFor(m => m.Adres, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.Adres, "", new { @class = "field-error" })
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.Tur)
+            <div class="radio-group">
+                @foreach (var tur in Enum.GetValues<NoktaTuru>())
+                {
+                    <label class="radio-pill">
+                        @Html.RadioButtonFor(m => m.Tur, tur)
+                        <span>@tur.GorunenAd()</span>
+                    </label>
+                }
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.Notlar)
+            @Html.TextAreaFor(m => m.Notlar, 3, 40, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.Notlar, "", new { @class = "field-error" })
+        </div>
+
+        <div class="form-group checkbox-row">
+            @Html.CheckBoxFor(m => m.SimdiDolduruldu)
+            <label for="SimdiDolduruldu">Kabı şimdi tekrar doldurdum</label>
+        </div>
+
+        <div class="form-actions">
+            @Html.ActionLink("Vazgeç", "Detay", "BeslemeNoktasi", new { id = Model.Id }, new { @class = "btn btn-outline" })
+            <button type="submit" class="btn btn-primary">Değişiklikleri Kaydet</button>
+        </div>
+    }
+</div>

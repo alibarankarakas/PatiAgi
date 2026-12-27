@@ -1,0 +1,112 @@
+@model AnaSayfaViewModel
+@{
+    ViewData["Title"] = "Ana Sayfa";
+
+    var saat = DateTime.Now.Hour;
+    var selam = saat >= 18 ? "İyi akşamlar"
+              : saat >= 12 ? "İyi günler"
+              : saat >= 6 ? "Günaydın"
+              : "İyi geceler";
+    var dolu = Model.Noktalar.Count(n => n.Durum == NoktaDurumu.Dolu);
+    var azaliyor = Model.Noktalar.Count(n => n.Durum == NoktaDurumu.Azaliyor);
+    var acil = Model.Noktalar.Count(n => n.Durum == NoktaDurumu.Acil);
+    var doluYuzde = Model.Noktalar.Count == 0 ? 0 : dolu * 100 / Model.Noktalar.Count;
+    var heroSinifi = acil > 0 ? "hero-danger" : azaliyor > 0 ? "hero-warn" : "hero-ok";
+}
+
+<section class="hero @heroSinifi">
+    <div class="hero-text">
+        <p class="hero-eyebrow">@selam! Bugün @DateTime.Now.ToString("dd.MM.yyyy") · Saat @DateTime.Now.ToString("HH:mm")</p>
+        @if (acil > 0)
+        {
+            <h1>@acil nokta uzun süredir boş, patiler seni bekliyor!</h1>
+            <p>En yakın kırmızı noktaya mama ve su bırak, ardından "Besle" diyerek noktayı güncelle.</p>
+        }
+        else if (azaliyor > 0)
+        {
+            <h1>Neredeyse her şey yolunda, @azaliyor nokta azalıyor.</h1>
+            <p>Sarı noktalar birkaç saat içinde kırmızıya dönecek. Fırsatın varsa uğra!</p>
+        }
+        else
+        {
+            <h1>Bütün kaplar dolu, harika iş çıkardınız! 🎉</h1>
+            <p>Ağdaki tüm noktalar son @BeslemeNoktasi.UyariSaati saat içinde dolduruldu.</p>
+        }
+        <div class="hero-actions">
+            @Html.ActionLink("Besle ✓", "Ekle", "BeslemeKaydi", null, new { @class = "btn btn-primary" })
+            @Html.ActionLink("Yaralı hayvan bildir", "Ekle", "YaraliBildirimi", null, new { @class = "btn btn-light" })
+        </div>
+    </div>
+    <div class="hero-meter" title="Dolu nokta oranı">
+        <div class="meter-ring" style="--p:@doluYuzde">
+            <span>%@doluYuzde</span>
+        </div>
+        <p>noktalar dolu</p>
+    </div>
+</section>
+
+<section class="stats-grid">
+    <div class="stat"><span class="stat-value">@Model.Noktalar.Count</span><span class="stat-label">Besleme noktası</span></div>
+    <div class="stat stat-ok"><span class="stat-value">@dolu</span><span class="stat-label">Dolu</span></div>
+    <div class="stat stat-warn"><span class="stat-value">@azaliyor</span><span class="stat-label">Azalıyor</span></div>
+    <div class="stat stat-danger"><span class="stat-value">@acil</span><span class="stat-label">Acil</span></div>
+    <div class="stat"><span class="stat-value">@Model.BugunkuBeslemeSayisi</span><span class="stat-label">Bugünkü check-in</span></div>
+    <div class="stat"><span class="stat-value">@Model.GonulluSayisi</span><span class="stat-label">Gönüllü</span></div>
+</section>
+
+<div class="layout-2col">
+    <div>
+        <div class="section-head">
+            <h2>Öncelikli Noktalar</h2>
+            @Html.ActionLink("Tümünü gör →", "Index", "BeslemeNoktasi", null, new { @class = "link" })
+        </div>
+        <div class="card-grid">
+            @foreach (var nokta in Model.Noktalar.Take(4))
+            {
+                <partial name="_BeslemeNoktasiKarti" model="nokta" />
+            }
+        </div>
+
+        <div class="section-head">
+            <h2>Son Yaralı Hayvan Bildirimleri</h2>
+            @Html.ActionLink("Tümünü gör →", "Index", "YaraliBildirimi", null, new { @class = "link" })
+        </div>
+        @if (Model.SonBildirimler.Any())
+        {
+            <div class="card-grid">
+                @foreach (var bildirim in Model.SonBildirimler)
+                {
+                    @await Html.PartialAsync("_BildirimKarti", bildirim)
+                }
+            </div>
+        }
+        else
+        {
+            <div class="empty-state"><div class="empty-icon">💚</div><p>Açık bildirim yok.</p></div>
+        }
+    </div>
+
+    <aside class="sidebar">
+        @await Component.InvokeAsync("BekleyenNoktalar", new { enFazla = 4 })
+
+        <section class="panel">
+            <h3 class="panel-title">🕒 Son Check-in'ler</h3>
+            <ul class="timeline">
+                @foreach (var k in Model.SonBeslemeKayitlari)
+                {
+                    <li>
+                        <strong>@k.GonulluAdi</strong> → @k.BeslemeNoktasiAdi
+                        <span class="muted small">@GorunumYardimcisi.GecenSure(k.Tarih)</span>
+                    </li>
+                }
+            </ul>
+            @Html.ActionLink("Tüm kayıtlar", "Index", "BeslemeKaydi", null, new { @class = "link small" })
+        </section>
+
+        <section class="panel panel-accent">
+            <h3 class="panel-title">Açık bildirim: @Model.AcikBildirimSayisi</h3>
+            <p class="small">Yaralı bir hayvan gördüysen yerini ve durumunu bildir, bölgedeki gönüllüler haberdar olsun.</p>
+            @Html.ActionLink("Bildir", "Ekle", "YaraliBildirimi", null, new { @class = "btn btn-light btn-sm" })
+        </section>
+    </aside>
+</div>

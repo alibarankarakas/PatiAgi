@@ -1,0 +1,51 @@
+@{
+    ViewData["Title"] = "Proje Hakkında";
+}
+
+<div class="page-header">
+    <h1>🐾 Pati Ağı Nedir?</h1>
+    <p class="muted">Sokak hayvanları için mama ve su noktalarını gönüllülerle birlikte takip eden bir besleme ağı.</p>
+</div>
+
+<section class="steps">
+    <div class="step card">
+        <div class="step-no">1</div>
+        <h3>Noktayı işaretle</h3>
+        <p>Mahallendeki mama veya su kabının yerini siteye ekle. Böylece herkes nerede olduğunu bilir.</p>
+    </div>
+    <div class="step card">
+        <div class="step-no">2</div>
+        <h3>"Besle" de</h3>
+        <p>Kabı doldurduğunda check-in yap. Nokta yeşile döner ve diğer gönüllüler boşuna yol yapmaz.</p>
+    </div>
+    <div class="step card">
+        <div class="step-no">3</div>
+        <h3>Kırmızıları takip et</h3>
+        <p>@BeslemeNoktasi.KritikSaat saatten uzun süre doldurulmayan noktalar kırmızıya döner ve ana sayfada öne çıkar.</p>
+    </div>
+    <div class="step card">
+        <div class="step-no">4</div>
+        <h3>Yaralıyı bildir</h3>
+        <p>Yaralı bir hayvan görürsen yerini ve durumunu bildir; bildirim tüm gönüllülere görünür.</p>
+    </div>
+</section>
+
+<div class="layout-2col">
+    <section class="panel">
+        <h3 class="panel-title">Durum Renkleri</h3>
+        <ul class="legend">
+            <li><span class="dot dot-ok"></span> <strong>Dolu</strong> — son @BeslemeNoktasi.UyariSaati saat içinde dolduruldu</li>
+            <li><span class="dot dot-warn"></span> <strong>Azalıyor</strong> — @BeslemeNoktasi.UyariSaati-@BeslemeNoktasi.KritikSaat saat önce dolduruldu</li>
+            <li><span class="dot dot-danger"></span> <strong>Acil</strong> — @BeslemeNoktasi.KritikSaat saatten uzun süredir dolmadı</li>
+        </ul>
+    </section>
+    <section class="panel">
+        <h3 class="panel-title">Neler Yapabilirsin?</h3>
+        <ul class="checklist">
+            <li>Yeni besleme noktası ekle</li>
+            <li>Doldurduğun noktaya check-in yap</li>
+            <li>Yaralı hayvan bildir</li>
+            <li>Gönüllü olarak kayıt ol</li>
+        </ul>
+    </section>
+</div>

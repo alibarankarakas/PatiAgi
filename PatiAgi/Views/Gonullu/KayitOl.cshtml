@@ -1,0 +1,94 @@
+@model UyeOlFormu
+@{
+    ViewData["Title"] = "Üye Ol";
+}
+
+<div class="page-header">
+    <h1>🙋 Üye Ol</h1>
+    <p class="muted">E-posta ve parolanla giriş yaparsın; check-in'lerin adına sayılır.</p>
+</div>
+
+<div class="form-layout">
+    @using (Html.BeginForm("KayitOl", "Gonullu", FormMethod.Post, new { @class = "form-card" }))
+    {
+        @Html.ValidationSummary(true, "", new { @class = "validation-summary" })
+
+        <div class="form-row">
+            <div class="form-group">
+                @Html.LabelFor(m => m.AdSoyad)
+                @Html.TextBoxFor(m => m.AdSoyad, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.AdSoyad, "", new { @class = "field-error" })
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(m => m.EPosta)
+                @Html.TextBoxFor(m => m.EPosta, new { @class = "form-control", type = "email" })
+                @Html.ValidationMessageFor(m => m.EPosta, "", new { @class = "field-error" })
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                @Html.LabelFor(m => m.Sifre)
+                @Html.PasswordFor(m => m.Sifre, new { @class = "form-control", autocomplete = "new-password" })
+                @Html.ValidationMessageFor(m => m.Sifre, "", new { @class = "field-error" })
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(m => m.SifreTekrar)
+                @Html.PasswordFor(m => m.SifreTekrar, new { @class = "form-control", autocomplete = "new-password" })
+                @Html.ValidationMessageFor(m => m.SifreTekrar, "", new { @class = "field-error" })
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                @Html.LabelFor(m => m.Telefon)
+                @Html.TextBoxFor(m => m.Telefon, new { @class = "form-control", type = "tel" })
+                @Html.ValidationMessageFor(m => m.Telefon, "", new { @class = "field-error" })
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(m => m.Ilce)
+                @Html.DropDownListFor(m => m.Ilce, (SelectList)ViewBag.Ilceler, "İlçe seçiniz", new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Ilce, "", new { @class = "field-error" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.UygunOlduguZaman)
+            <div class="radio-group">
+                @foreach (var zaman in Enum.GetValues<UygunZaman>())
+                {
+                    <label class="radio-pill">
+                        @Html.RadioButtonFor(m => m.UygunOlduguZaman, zaman)
+                        <span>@zaman.GorunenAd()</span>
+                    </label>
+                }
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.Hakkinda)
+            @Html.TextAreaFor(m => m.Hakkinda, 3, 40, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.Hakkinda, "", new { @class = "field-error" })
+        </div>
+
+        <div class="form-group checkbox-row">
+            @Html.CheckBoxFor(m => m.AraciVar)
+            @Html.LabelFor(m => m.AraciVar)
+        </div>
+
+        <div class="form-actions">
+            @Html.ActionLink("Zaten üyeyim", "Giris", "Hesap", null, new { @class = "btn btn-outline" })
+            <button type="submit" class="btn btn-primary">Üye Ol</button>
+        </div>
+    }
+
+    <aside class="panel tips">
+        <h3 class="panel-title">Gönüllü olarak neler yaparsın?</h3>
+        <ul class="checklist">
+            <li>Sorumlu olduğun ilçedeki noktaları doldurursun.</li>
+            <li>Kırmızıya dönen noktalara öncelik verirsin.</li>
+            <li>Yaralı hayvanları bildirir, durumunu takip edersin.</li>
+            <li>Araçlıysan toplu mama taşımada yardım edersin.</li>
+        </ul>
+    </aside>
+</div>

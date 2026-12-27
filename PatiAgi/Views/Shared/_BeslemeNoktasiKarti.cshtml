@@ -1,0 +1,24 @@
+@model BeslemeNoktasi
+
+<article class="card point-card status-@Model.DurumCss">
+    <div class="point-card-head">
+        <h3>@Model.Ad</h3>
+        <span class="badge badge-@Model.DurumCss">@Model.Durum.GorunenAd()</span>
+    </div>
+    <p class="muted">📍 @Model.Ilce · @Model.Adres</p>
+    <div class="point-meta">
+        <span class="chip">@(Model.Tur == NoktaTuru.Su ? "💧" : Model.Tur == NoktaTuru.Mama ? "🥣" : "🥣💧") @Model.Tur.GorunenAd()</span>
+        <span class="chip">⏱ @GorunumYardimcisi.GecenSure(Model.SonDoldurmaTarihi)</span>
+    </div>
+    <div class="card-actions">
+        <span class="card-actions-group">
+            @Html.ActionLink("Detay", "Detay", "BeslemeNoktasi", new { id = Model.Id }, new { @class = "btn btn-outline btn-sm" })
+            <a class="btn btn-outline btn-sm" href="@Url.Action("Duzenle", "BeslemeNoktasi", new { id = Model.Id })" title="Düzenle">✏️</a>
+            @if (User.IsInRole(Oturum.Admin))
+            {
+                <a class="btn btn-outline btn-sm" href="@Url.Action("Sil", "BeslemeNoktasi", new { id = Model.Id })" title="Sil">🗑️</a>
+            }
+        </span>
+        @Html.ActionLink("Besle", "Ekle", "BeslemeKaydi", new { noktaId = Model.Id }, new { @class = "btn btn-primary btn-sm" })
+    </div>
+</article>

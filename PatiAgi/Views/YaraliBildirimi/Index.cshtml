@@ -1,0 +1,28 @@
+@model List<YaraliBildirimi>
+@{
+    ViewData["Title"] = "Yaralı Hayvan Bildirimleri";
+    var acik = Model.Count(b => b.Durum != BildirimDurumu.Cozuldu);
+    var acil = Model.Count(b => b.Ciddiyet == CiddiyetDerecesi.Agir && b.Durum != BildirimDurumu.Cozuldu);
+}
+
+<div class="page-header with-action">
+    <div>
+        <h1>🩹 Yaralı Hayvan Bildirimleri</h1>
+        <p class="muted">@acik açık bildirim · @acil tanesi ağır/acil</p>
+    </div>
+    @Html.ActionLink("+ Yeni Bildirim", "Ekle", "YaraliBildirimi", null, new { @class = "btn btn-primary" })
+</div>
+
+@if (Model.Any())
+{
+    <div class="card-grid card-grid-3">
+        @foreach (var bildirim in Model)
+        {
+            @await Html.PartialAsync("_BildirimKarti", bildirim)
+        }
+    </div>
+}
+else
+{
+    <div class="empty-state"><div class="empty-icon">💚</div><p>Henüz bildirim yok.</p></div>
+}

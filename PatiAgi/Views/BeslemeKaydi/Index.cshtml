@@ -1,0 +1,49 @@
+@model List<BeslemeKaydi>
+@{
+    ViewData["Title"] = "Check-in Kayıtları";
+    var bugun = Model.Count(k => k.Tarih.Date == DateTime.Today);
+}
+
+<div class="page-header with-action">
+    <div>
+        <h1>✅ "Besle" Kayıtları</h1>
+        <p class="muted">Toplam @Model.Count kayıt · Bugün @bugun check-in yapıldı</p>
+    </div>
+    @Html.ActionLink("+ Check-in Yap", "Ekle", "BeslemeKaydi", null, new { @class = "btn btn-primary" })
+</div>
+
+@if (Model.Any())
+{
+    <div class="table-wrap">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Gönüllü</th>
+                    <th>Nokta</th>
+                    <th>Ne koydu?</th>
+                    <th>Not</th>
+                    <th>Zaman</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var k in Model)
+                {
+                    <tr>
+                        <td data-label="Gönüllü"><strong>@k.GonulluAdi</strong></td>
+                        <td data-label="Nokta">@Html.ActionLink(k.BeslemeNoktasiAdi, "Detay", "BeslemeNoktasi", new { id = k.BeslemeNoktasiId }, new { @class = "link" })</td>
+                        <td data-label="Ne koydu?">
+                            @if (k.MamaKonuldu) { <span class="chip">🥣 Mama</span> }
+                            @if (k.SuKonuldu) { <span class="chip">💧 Su</span> }
+                        </td>
+                        <td data-label="Not">@(string.IsNullOrWhiteSpace(k.Not) ? "—" : k.Not)</td>
+                        <td data-label="Zaman"><span title="@k.Tarih.ToString("dd.MM.yyyy HH:mm")">@GorunumYardimcisi.GecenSure(k.Tarih)</span></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <div class="empty-state"><div class="empty-icon">🥣</div><p>Henüz check-in yapılmamış.</p></div>
+}

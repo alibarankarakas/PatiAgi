@@ -1,0 +1,31 @@
+@model List<BeslemeNoktasi>
+
+<section class="panel critical-panel">
+    <h3 class="panel-title">🚨 Seni Bekleyen Noktalar</h3>
+    @if (!Model.Any())
+    {
+        <div class="empty-state small">
+            <div class="empty-icon">🎉</div>
+            <p>Şu an boş kap yok.</p>
+        </div>
+    }
+    else
+    {
+        <ul class="critical-list">
+            @foreach (var n in Model)
+            {
+                <li class="critical-item status-@n.DurumCss">
+                    <div>
+                        <a href="@Url.Action("Detay", "BeslemeNoktasi", new { id = n.Id })" class="critical-name">@n.Ad</a>
+                        <span class="muted small">@n.Ilce · @GorunumYardimcisi.GecenSure(n.SonDoldurmaTarihi)</span>
+                    </div>
+                    @Html.ActionLink("Doldur", "Ekle", "BeslemeKaydi", new { noktaId = n.Id }, new { @class = "btn btn-primary btn-xs" })
+                </li>
+            }
+        </ul>
+    }
+    <p class="muted small panel-foot">
+        @BeslemeNoktasi.UyariSaati saatten uzun süre dolmayan nokta <span class="dot dot-warn"></span> sarıya,
+        @BeslemeNoktasi.KritikSaat saatten sonra <span class="dot dot-danger"></span> kırmızıya döner.
+    </p>
+</section>

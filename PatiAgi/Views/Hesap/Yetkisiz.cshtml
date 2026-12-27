@@ -1,0 +1,9 @@
+@{
+    ViewData["Title"] = "Yetkin Yok";
+}
+
+<div class="empty-state">
+    <div class="empty-icon">🔒</div>
+    <p>Bu işlemi yalnızca admin yapabilir.</p>
+    @Html.ActionLink("Ana sayfaya dön", "Index", "AnaSayfa", null, new { @class = "btn btn-primary" })
+</div>

@@ -1,0 +1,59 @@
+@{
+    var aktifController = ViewContext.RouteData.Values["controller"]?.ToString();
+    string Aktif(string controller) => aktifController == controller ? "active" : "";
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] · Pati Ağı</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    @await RenderSectionAsync("Styles", required: false)
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="@Url.Action("Index", "AnaSayfa")">
+                <span class="brand-icon">🐾</span>
+                <span>Pati<strong>Ağı</strong></span>
+            </a>
+            <button class="nav-toggle" id="navToggle" type="button" aria-label="Menüyü aç/kapat">☰</button>
+            <nav class="main-nav" id="mainNav">
+                @Html.ActionLink("Ana Sayfa", "Index", "AnaSayfa", null, new { @class = Aktif("AnaSayfa") })
+                @Html.ActionLink("Besleme Noktaları", "Index", "BeslemeNoktasi", null, new { @class = Aktif("BeslemeNoktasi") })
+                @Html.ActionLink("Check-in'ler", "Index", "BeslemeKaydi", null, new { @class = Aktif("BeslemeKaydi") })
+                @Html.ActionLink("Yaralı Bildirimi", "Index", "YaraliBildirimi", null, new { @class = Aktif("YaraliBildirimi") })
+                @Html.ActionLink("Gönüllüler", "Index", "Gonullu", null, new { @class = Aktif("Gonullu") })
+                @Html.ActionLink("Besle ✓", "Ekle", "BeslemeKaydi", null, new { @class = "nav-cta" })
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a class="nav-user @Aktif("Hesap")" href="@Url.Action("Profil", "Hesap")" title="Bilgilerimi güncelle">@(User.IsInRole(Oturum.Admin) ? "🛡️" : "👤") @User.Identity.Name!.Split(' ')[0]</a>
+                    @using (Html.BeginForm("Cikis", "Hesap", FormMethod.Post, new { @class = "nav-logout" }))
+                    {
+                        <button type="submit" class="btn btn-outline btn-sm">Çıkış</button>
+                    }
+                }
+                else
+                {
+                    @Html.ActionLink("Giriş Yap", "Giris", "Hesap", null, new { @class = Aktif("Hesap") })
+                }
+            </nav>
+        </div>
+    </header>
+
+    <main class="container page">
+        @if (TempData["Basari"] is string mesaj)
+        {
+            <div class="alert alert-success">✅ @mesaj</div>
+        }
+        @RenderBody()
+    </main>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

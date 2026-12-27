@@ -1,0 +1,34 @@
+@model SifreSifirlaFormu
+@{
+    ViewData["Title"] = "Yeni Parola Belirle";
+}
+
+<div class="page-header">
+    <h1>🔑 Yeni Parola Belirle</h1>
+    <p class="muted">Parolan değişince açık olan diğer oturumların kapanır.</p>
+</div>
+
+<div class="form-layout">
+    @using (Html.BeginForm("SifreSifirla", "Hesap", FormMethod.Post, new { @class = "form-card" }))
+    {
+        @Html.ValidationSummary(true, "", new { @class = "validation-summary" })
+        @Html.HiddenFor(m => m.Jeton)
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.YeniSifre)
+            @Html.PasswordFor(m => m.YeniSifre, new { @class = "form-control", autocomplete = "new-password" })
+            @Html.ValidationMessageFor(m => m.YeniSifre, "", new { @class = "field-error" })
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.YeniSifreTekrar)
+            @Html.PasswordFor(m => m.YeniSifreTekrar, new { @class = "form-control", autocomplete = "new-password" })
+            @Html.ValidationMessageFor(m => m.YeniSifreTekrar, "", new { @class = "field-error" })
+        </div>
+
+        <div class="form-actions">
+            @Html.ActionLink("Yeni bağlantı iste", "SifremiUnuttum", "Hesap", null, new { @class = "btn btn-outline" })
+            <button type="submit" class="btn btn-primary">Parolayı Kaydet</button>
+        </div>
+    }
+</div>

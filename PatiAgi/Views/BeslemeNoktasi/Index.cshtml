@@ -1,0 +1,54 @@
+@model BeslemeNoktasiListeViewModel
+@{
+    ViewData["Title"] = "Besleme Noktaları";
+    var durumSecenekleri = Html.GetEnumSelectList<NoktaDurumu>();
+}
+
+<div class="page-header with-action">
+    <div>
+        <h1>📍 Besleme Noktaları</h1>
+        <p class="muted">Kartlardaki renkler noktanın en son ne zaman doldurulduğunu gösterir.</p>
+    </div>
+    @Html.ActionLink("+ Yeni Nokta Ekle", "Ekle", "BeslemeNoktasi", null, new { @class = "btn btn-primary" })
+</div>
+
+@using (Html.BeginForm("Index", "BeslemeNoktasi", FormMethod.Get, new { @class = "filter-bar" }))
+{
+    <div class="form-group">
+        @Html.Label("ilce", "İlçe")
+        @Html.DropDownList("ilce", new SelectList(Model.Ilceler, Model.Ilce), "Tüm ilçeler", new { @class = "form-control" })
+    </div>
+    <div class="form-group">
+        @Html.Label("durum", "Durum")
+        @Html.DropDownList("durum", durumSecenekleri, "Tüm durumlar", new { @class = "form-control" })
+    </div>
+    <div class="filter-actions">
+        <button type="submit" class="btn btn-primary">Filtrele</button>
+        @Html.ActionLink("Temizle", "Index", "BeslemeNoktasi", null, new { @class = "btn btn-outline" })
+    </div>
+}
+
+<div class="layout-2col">
+    <div>
+        <p class="muted result-count">@Model.Noktalar.Count nokta listeleniyor</p>
+        @if (Model.Noktalar.Any())
+        {
+            <div class="card-grid">
+                @foreach (var nokta in Model.Noktalar)
+                {
+                    <partial name="_BeslemeNoktasiKarti" model="nokta" />
+                }
+            </div>
+        }
+        else
+        {
+            <div class="empty-state">
+                <div class="empty-icon">🔍</div>
+                <p>Bu filtrelere uyan nokta bulunamadı.</p>
+            </div>
+        }
+    </div>
+    <aside class="sidebar">
+        @await Component.InvokeAsync("BekleyenNoktalar", new { enFazla = 5, ilce = Model.Ilce })
+    </aside>
+</div>

@@ -1,0 +1,54 @@
+@model YaraliBildirimi
+@{
+    ViewData["Title"] = $"{Model.Hayvan.GorunenAd()} bildirimi";
+    var adimlar = Enum.GetValues<BildirimDurumu>();
+    var mevcutSira = Array.IndexOf(adimlar, Model.Durum);
+}
+
+<p class="breadcrumb">@Html.ActionLink("← Tüm bildirimler", "Index", "YaraliBildirimi")</p>
+
+<div class="detail-header">
+    <div>
+        <span class="badge badge-@Model.CiddiyetCss">@Model.Ciddiyet.GorunenAd()</span>
+        <h1>@Model.HayvanEmoji Yaralı @Model.Hayvan.GorunenAd()</h1>
+        <p class="muted">📍 @Model.Ilce · @Model.KonumTarifi · @GorunumYardimcisi.GecenSure(Model.BildirimTarihi)</p>
+    </div>
+    <div class="header-actions">
+        @if (User.IsInRole(Oturum.Admin))
+        {
+            @Html.ActionLink("🗑️ Sil", "Sil", "YaraliBildirimi", new { id = Model.Id }, new { @class = "btn btn-danger" })
+        }
+    </div>
+</div>
+
+@* Durum adımları: mevcut duruma göre Razor ile renklenir *@
+<ol class="progress-steps">
+    @for (var i = 0; i < adimlar.Length; i++)
+    {
+        var css = i < mevcutSira ? "done" : i == mevcutSira ? "current" : "";
+        <li class="@css"><span>@(i + 1)</span>@adimlar[i].GorunenAd()</li>
+    }
+</ol>
+
+<div class="layout-2col">
+    <div>
+        <div class="report-hero">
+            <div class="report-placeholder big">@Model.HayvanEmoji</div>
+        </div>
+        <section class="panel">
+            <h3 class="panel-title">Açıklama</h3>
+            <p>@Model.Aciklama</p>
+        </section>
+    </div>
+
+    <aside class="sidebar">
+        <section class="panel">
+            <h3 class="panel-title">Bildiren</h3>
+            <dl class="info-list">
+                <dt>Ad</dt><dd>@Model.BildirenKisi</dd>
+                <dt>Telefon</dt><dd>@(string.IsNullOrEmpty(Model.BildirenTelefon) ? "—" : Model.BildirenTelefon)</dd>
+                <dt>Tarih</dt><dd>@Model.BildirimTarihi.ToString("dd.MM.yyyy HH:mm")</dd>
+            </dl>
+        </section>
+    </aside>
+</div>

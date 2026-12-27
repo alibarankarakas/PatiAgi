@@ -1,0 +1,74 @@
+@model YaraliBildirimi
+@{
+    ViewData["Title"] = "Yaralı Hayvan Bildir";
+}
+
+<div class="page-header">
+    <h1>🩹 Yaralı Hayvan Bildir</h1>
+    <p class="muted">Bildirimin Yaralı Bildirimleri sayfasında ve ana sayfada görünür.</p>
+</div>
+
+<div class="form-layout">
+    @using (Html.BeginForm("Ekle", "YaraliBildirimi", FormMethod.Post, new { @class = "form-card" }))
+    {
+        @Html.ValidationSummary(true, "", new { @class = "validation-summary" })
+
+        <div class="form-row">
+            <div class="form-group">
+                @Html.LabelFor(m => m.Hayvan)
+                @Html.DropDownListFor(m => m.Hayvan, Html.GetEnumSelectList<HayvanTuru>(), new { @class = "form-control" })
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(m => m.Ciddiyet)
+                @Html.DropDownListFor(m => m.Ciddiyet, Html.GetEnumSelectList<CiddiyetDerecesi>(), new { @class = "form-control" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.Aciklama)
+            @Html.TextAreaFor(m => m.Aciklama, 4, 40, new { @class = "form-control", placeholder = "Nerede yaralı, hareket edebiliyor mu, yemek yiyor mu?" })
+            @Html.ValidationMessageFor(m => m.Aciklama, "", new { @class = "field-error" })
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                @Html.LabelFor(m => m.Ilce)
+                @Html.DropDownListFor(m => m.Ilce, (SelectList)ViewBag.Ilceler, "İlçe seçiniz", new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Ilce, "", new { @class = "field-error" })
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(m => m.KonumTarifi)
+                @Html.TextBoxFor(m => m.KonumTarifi, new { @class = "form-control", placeholder = "Örn: Bahariye Cd. kitapçının önü" })
+                @Html.ValidationMessageFor(m => m.KonumTarifi, "", new { @class = "field-error" })
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                @Html.LabelFor(m => m.BildirenKisi)
+                @Html.TextBoxFor(m => m.BildirenKisi, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.BildirenKisi, "", new { @class = "field-error" })
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(m => m.BildirenTelefon)
+                @Html.TextBoxFor(m => m.BildirenTelefon, new { @class = "form-control", type = "tel", placeholder = "05xx xxx xx xx" })
+                @Html.ValidationMessageFor(m => m.BildirenTelefon, "", new { @class = "field-error" })
+            </div>
+        </div>
+
+        <div class="form-actions">
+            @Html.ActionLink("Vazgeç", "Index", "YaraliBildirimi", null, new { @class = "btn btn-outline" })
+            <button type="submit" class="btn btn-danger">Bildirimi Gönder</button>
+        </div>
+    }
+
+    <aside class="panel tips panel-accent">
+        <h3 class="panel-title">⚠️ Önce Güvenlik</h3>
+        <ul class="checklist">
+            <li>Korkmuş hayvana aniden yaklaşma.</li>
+            <li>Ağır yaralanmalarda belediye veteriner hattını da ara.</li>
+            <li>Konum tarifini, ekip kolayca bulabilecek kadar açık yaz.</li>
+            <li>Mümkünse ekip gelene kadar hayvanın yanında kal.</li>
+        </ul>
+    </aside>
+</div>

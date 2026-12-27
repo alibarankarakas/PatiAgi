@@ -1,0 +1,69 @@
+@model BeslemeNoktasiDetayViewModel
+@{
+    var n = Model.Nokta;
+    ViewData["Title"] = n.Ad;
+}
+
+<p class="breadcrumb">@Html.ActionLink("← Besleme Noktaları", "Index", "BeslemeNoktasi")</p>
+
+<div class="detail-header status-@n.DurumCss">
+    <div>
+        <span class="badge badge-@n.DurumCss">@n.Durum.GorunenAd()</span>
+        <h1>@n.Ad</h1>
+        <p class="muted">📍 @n.Ilce · @n.Adres</p>
+    </div>
+    <div class="header-actions">
+        @Html.ActionLink("Besle ✓", "Ekle", "BeslemeKaydi", new { noktaId = n.Id }, new { @class = "btn btn-primary" })
+        @Html.ActionLink("✏️ Düzenle", "Duzenle", "BeslemeNoktasi", new { id = n.Id }, new { @class = "btn btn-outline" })
+        @if (User.IsInRole(Oturum.Admin))
+        {
+            @Html.ActionLink("🗑️ Sil", "Sil", "BeslemeNoktasi", new { id = n.Id }, new { @class = "btn btn-danger" })
+        }
+    </div>
+</div>
+
+<div class="layout-2col">
+    <div>
+        <section class="panel">
+            <h3 class="panel-title">Doldurma Geçmişi (@Model.BeslemeKayitlari.Count)</h3>
+            @if (Model.BeslemeKayitlari.Any())
+            {
+                <ul class="timeline">
+                    @foreach (var k in Model.BeslemeKayitlari)
+                    {
+                        <li>
+                            <strong>@k.GonulluAdi</strong>
+                            @(k.MamaKonuldu ? "🥣 mama" : "") @(k.SuKonuldu ? "💧 su" : "") koydu
+                            <span class="muted small">@k.Tarih.ToString("dd.MM.yyyy HH:mm") · @GorunumYardimcisi.GecenSure(k.Tarih)</span>
+                            @if (!string.IsNullOrWhiteSpace(k.Not))
+                            {
+                                <p class="note">“@k.Not”</p>
+                            }
+                        </li>
+                    }
+                </ul>
+            }
+            else
+            {
+                <div class="empty-state small"><div class="empty-icon">🥣</div><p>Bu nokta henüz hiç doldurulmadı. İlk sen ol!</p></div>
+            }
+        </section>
+    </div>
+
+    <aside class="sidebar">
+        <section class="panel">
+            <h3 class="panel-title">Bilgiler</h3>
+            <dl class="info-list">
+                <dt>Tür</dt><dd>@n.Tur.GorunenAd()</dd>
+                <dt>Son doldurma</dt><dd>@(n.SonDoldurmaTarihi?.ToString("dd.MM.yyyy HH:mm") ?? "—") <span class="muted small">(@GorunumYardimcisi.GecenSure(n.SonDoldurmaTarihi))</span></dd>
+                <dt>Ekleyen</dt><dd>@n.EkleyenGonullu</dd>
+                <dt>Eklenme</dt><dd>@n.EklenmeTarihi.ToString("dd.MM.yyyy")</dd>
+            </dl>
+            @if (!string.IsNullOrWhiteSpace(n.Notlar))
+            {
+                <p class="note">📝 @n.Notlar</p>
+            }
+        </section>
+        @await Component.InvokeAsync("BekleyenNoktalar", new { enFazla = 3, ilce = n.Ilce })
+    </aside>
+</div>

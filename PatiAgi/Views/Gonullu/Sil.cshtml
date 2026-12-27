@@ -1,0 +1,43 @@
+@model Gonullu
+@{
+    ViewData["Title"] = "Üyeyi Sil";
+}
+
+<p class="breadcrumb">@Html.ActionLink("← Gönüllülere dön", "Index", "Gonullu")</p>
+
+<div class="page-header">
+    <h1>🗑️ Üyeyi Sil</h1>
+    <p class="muted">Bu işlem geri alınamaz. Kayıt veritabanından kalıcı olarak silinir.</p>
+</div>
+
+<div class="form-layout">
+    <section class="form-card delete-panel">
+        <div class="volunteer-head">
+            <div class="avatar">@Model.BasHarfler</div>
+            <div>
+                <h2>@Model.AdSoyad</h2>
+                <p class="muted small">📍 @Model.Ilce · @Model.UygunOlduguZaman.GorunenAd() saatleri</p>
+            </div>
+        </div>
+        <dl class="info-list">
+            <dt>Kayıt No</dt><dd>#@Model.Id</dd>
+            <dt>E-posta</dt><dd>@Model.EPosta</dd>
+            <dt>Telefon</dt><dd>@(string.IsNullOrWhiteSpace(Model.Telefon) ? "—" : Model.Telefon)</dd>
+            <dt>Araç</dt><dd>@(Model.AraciVar ? "Var" : "Yok")</dd>
+            <dt>Katılım</dt><dd>@Model.KatilimTarihi.ToString("dd.MM.yyyy")</dd>
+        </dl>
+        @if (!string.IsNullOrWhiteSpace(Model.Hakkinda))
+        {
+            <p class="note">“@Model.Hakkinda”</p>
+        }
+        <p class="muted small">Üye bir daha giriş yapamaz. Yaptığı check-in kayıtları silinmez, besleme geçmişinde kalır.</p>
+
+        @using (Html.BeginForm("Sil", "Gonullu", new { id = Model.Id }, FormMethod.Post, true, null))
+        {
+            <div class="form-actions">
+                @Html.ActionLink("Vazgeç", "Index", "Gonullu", null, new { @class = "btn btn-outline" })
+                <button type="submit" class="btn btn-danger">Evet, Sil</button>
+            </div>
+        }
+    </section>
+</div>

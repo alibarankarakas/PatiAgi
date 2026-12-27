@@ -1,0 +1,51 @@
+@model BeslemeKaydi
+@{
+    ViewData["Title"] = "Besle";
+}
+
+<div class="page-header">
+    <h1>🥣 Besle</h1>
+    <p class="muted">Kaydın, noktanın detay sayfasında ve Check-in listesinde hemen görünür; nokta yeşile döner.</p>
+</div>
+
+<div class="form-layout">
+    @using (Html.BeginForm("Ekle", "BeslemeKaydi", FormMethod.Post, new { @class = "form-card" }))
+    {
+        @Html.ValidationSummary(true, "", new { @class = "validation-summary" })
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.BeslemeNoktasiId)
+            @Html.DropDownListFor(m => m.BeslemeNoktasiId, (SelectList)ViewBag.Noktalar, "Hangi noktayı doldurdun?", new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.BeslemeNoktasiId, "", new { @class = "field-error" })
+        </div>
+
+        <div class="form-group">
+            <label>Ne koydun?</label>
+            <div class="toggle-row">
+                <label class="toggle-card">
+                    @Html.CheckBoxFor(m => m.MamaKonuldu)
+                    <span>🥣 @Html.DisplayNameFor(m => m.MamaKonuldu)</span>
+                </label>
+                <label class="toggle-card">
+                    @Html.CheckBoxFor(m => m.SuKonuldu)
+                    <span>💧 @Html.DisplayNameFor(m => m.SuKonuldu)</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.Not)
+            @Html.TextAreaFor(m => m.Not, 3, 40, new { @class = "form-control", placeholder = "Örn: 5 kedi vardı, su kabı kırık" })
+            @Html.ValidationMessageFor(m => m.Not, "", new { @class = "field-error" })
+        </div>
+
+        <div class="form-actions">
+            @Html.ActionLink("Vazgeç", "Index", "BeslemeKaydi", null, new { @class = "btn btn-outline" })
+            <button type="submit" class="btn btn-primary">Check-in Yap ✓</button>
+        </div>
+    }
+
+    <aside class="sidebar">
+        @await Component.InvokeAsync("BekleyenNoktalar", new { enFazla = 5 })
+    </aside>
+</div>

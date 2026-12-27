@@ -1,0 +1,56 @@
+@model List<GonulluListeOgesi>
+@{
+    ViewData["Title"] = "Gönüllüler";
+    var madalyalar = new[] { "🥇", "🥈", "🥉" };
+}
+
+<div class="page-header with-action">
+    <div>
+        <h1>🤝 Gönüllülerimiz</h1>
+        <p class="muted">@Model.Count gönüllü · Sıralama, yapılan check-in sayısına göredir.</p>
+    </div>
+    @if (User.Identity?.IsAuthenticated != true)
+    {
+        @Html.ActionLink("+ Üye Ol", "KayitOl", "Gonullu", null, new { @class = "btn btn-primary" })
+    }
+</div>
+
+@if (Model.Any())
+{
+    <div class="card-grid card-grid-3">
+        @for (var i = 0; i < Model.Count; i++)
+        {
+            var oge = Model[i];
+            var g = oge.Gonullu;
+            <article class="card volunteer-card @(i < 3 && oge.BeslemeSayisi > 0 ? "top" : "")">
+                <div class="volunteer-head">
+                    <div class="avatar">@g.BasHarfler</div>
+                    <div>
+                        <h3>@g.AdSoyad @(i < 3 && oge.BeslemeSayisi > 0 ? madalyalar[i] : "")</h3>
+                        <p class="muted small">📍 @g.Ilce · @g.UygunOlduguZaman.GorunenAd() saatleri</p>
+                    </div>
+                </div>
+                @if (!string.IsNullOrWhiteSpace(g.Hakkinda))
+                {
+                    <p class="note">“@g.Hakkinda”</p>
+                }
+                <div class="point-meta">
+                    <span class="chip">✅ @oge.BeslemeSayisi check-in</span>
+                    @if (g.Rol == Oturum.Admin) { <span class="chip">🛡️ Admin</span> }
+                    @if (g.AraciVar) { <span class="chip">🚗 Araçlı</span> }
+                    <span class="chip">📅 @g.KatilimTarihi.ToString("dd.MM.yyyy")</span>
+                </div>
+                @if (User.IsInRole(Oturum.Admin) && g.Rol != Oturum.Admin)
+                {
+                    <div class="card-actions volunteer-actions">
+                        <a class="btn btn-outline btn-sm" href="@Url.Action("Sil", "Gonullu", new { id = g.Id })" title="Üyeyi sil">🗑️ Sil</a>
+                    </div>
+                }
+            </article>
+        }
+    </div>
+}
+else
+{
+    <div class="empty-state"><div class="empty-icon">🙋</div><p>Henüz gönüllü yok. İlk sen ol!</p></div>
+}
