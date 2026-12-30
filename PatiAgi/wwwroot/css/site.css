@@ -186,12 +186,6 @@ img { max-width: 100%; display: block; }
 .badge-danger { background: var(--danger-soft); color: #991b1b; animation: pulse 2s infinite; }
 @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, .35); } 50% { box-shadow: 0 0 0 6px rgba(220, 38, 38, 0); } }
 
-.status-pill { font-size: .78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: #eef2ff; color: #3730a3; white-space: nowrap; }
-.status-pill.status-yeni { background: var(--danger-soft); color: #991b1b; }
-.status-pill.status-ekipyolda { background: var(--warn-soft); color: #854d0e; }
-.status-pill.status-tedaviediliyor { background: #e0f2fe; color: #075985; }
-.status-pill.status-cozuldu { background: var(--ok-soft); color: #166534; }
-
 .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: middle; }
 .dot-ok { background: var(--ok); }
 .dot-warn { background: var(--warn); }
@@ -252,26 +246,16 @@ img { max-width: 100%; display: block; }
 
 .result-count { margin-bottom: 10px; font-weight: 600; }
 
-.report-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
-.report-media { position: relative; height: 170px; background: var(--primary-soft); }
-.report-placeholder { height: 100%; display: grid; place-items: center; font-size: 4rem; background: linear-gradient(135deg, var(--primary-soft), var(--teal-soft)); }
-.report-placeholder.big { height: 320px; font-size: 6rem; border-radius: var(--radius); display: flex; flex-direction: column; justify-content: center; align-items: center; }
-.report-severity { position: absolute; top: 12px; left: 12px; }
-.report-body { padding: 16px; display: flex; flex-direction: column; flex: 1; }
-.report-body .card-actions { margin-top: auto; }
-.report-desc { display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.report-hero { margin-bottom: 18px; }
+.photo-card { padding: 0; overflow: hidden; }
+.photo-card img { display: block; width: 100%; height: 190px; object-fit: cover; }
+.photo-body { padding: 14px 16px; }
+.photo-body p { margin: 4px 0 0; }
+.photo-thumb { display: block; width: 72px; height: 72px; object-fit: cover; border-radius: 10px; }
+.photo-timeline { display: block; width: 100%; max-width: 320px; max-height: 240px; object-fit: cover; border-radius: 12px; margin-top: 8px; }
+.photo-point { display: block; width: 100%; height: 160px; object-fit: cover; border-radius: 12px; margin-bottom: 12px; }
+.photo-preview { display: block; max-width: 100%; max-height: 260px; border-radius: 12px; margin-top: 10px; }
+.photo-preview[hidden] { display: none; }
 
-.progress-steps { list-style: none; display: flex; gap: 8px; padding: 0; margin: 0 0 22px; counter-reset: step; }
-.progress-steps li {
-    flex: 1; display: flex; align-items: center; gap: 8px; padding: 10px 12px;
-    background: var(--surface); border-radius: 12px; border: 1px solid var(--border); font-weight: 700; color: var(--muted);
-}
-.progress-steps li span { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: #f3ece5; font-size: .85rem; flex-shrink: 0; }
-.progress-steps li.done { color: var(--ok); }
-.progress-steps li.done span { background: var(--ok); color: #fff; }
-.progress-steps li.current { color: var(--primary-dark); border-color: var(--primary); background: var(--primary-soft); }
-.progress-steps li.current span { background: var(--primary); color: #fff; }
 
 .volunteer-head { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; }
 .avatar {
@@ -368,7 +352,6 @@ textarea.form-control { resize: vertical; min-height: 90px; }
     .stats-grid { grid-template-columns: repeat(2, 1fr); }
     .form-row, .toggle-row { grid-template-columns: 1fr; }
     .form-card { padding: 18px; }
-    .progress-steps { flex-direction: column; }
 
     .table thead { display: none; }
     .table, .table tbody, .table tr, .table td { display: block; width: 100%; }
@@ -386,11 +369,9 @@ textarea.form-control { resize: vertical; min-height: 90px; }
 
 .delete-panel { max-width: 620px; border-color: #fecaca; }
 
-/* ---------- Kart üzerindeki düzenle / sil ---------- */
 .card-actions-group { display: inline-flex; gap: 6px; flex-wrap: wrap; }
 .delete-warning { margin: 16px 0 0; padding: 12px 16px; background: var(--danger-soft); color: #991b1b; border-radius: 12px; font-weight: 600; }
 
-/* ---------- Canlı veritabanı ---------- */
 .db-status { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
 .db-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--muted); }
 .db-dot-on { background: var(--ok); box-shadow: 0 0 0 4px var(--ok-soft); animation: pulse 2s infinite; }
@@ -421,7 +402,6 @@ textarea.form-control { resize: vertical; min-height: 90px; }
     .db-grid td::before { content: none; }
 }
 
-/* Üye menüsü */
 .main-nav a { white-space: nowrap; }
 .nav-user { margin-left: 8px; font-size: .85rem; font-weight: 700; color: var(--muted); max-width: 170px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .nav-logout { margin: 0; }

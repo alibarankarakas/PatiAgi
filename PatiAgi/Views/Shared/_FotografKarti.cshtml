@@ -1,0 +1,11 @@
+@model BeslemeKaydi
+
+<article class="card photo-card">
+    <a href="@Url.Action("Detay", "BeslemeNoktasi", new { id = Model.BeslemeNoktasiId })">
+        <img src="@Url.Action("Foto", "BeslemeKaydi", new { id = Model.Id })" alt="@Model.BeslemeNoktasiAdi besleme fotoğrafı" loading="lazy" />
+    </a>
+    <div class="photo-body">
+        <h3>@Model.BeslemeNoktasiAdi</h3>
+        <p class="muted small">@Model.GonulluAdi · @GorunumYardimcisi.GecenSure(Model.Tarih)</p>
+    </div>
+</article>

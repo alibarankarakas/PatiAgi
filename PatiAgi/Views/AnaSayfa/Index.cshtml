@@ -34,7 +34,7 @@
         }
         <div class="hero-actions">
             @Html.ActionLink("Besle ✓", "Ekle", "BeslemeKaydi", null, new { @class = "btn btn-primary" })
-            @Html.ActionLink("Yaralı hayvan bildir", "Ekle", "YaraliBildirimi", null, new { @class = "btn btn-light" })
+            @Html.ActionLink("Noktaları gör", "Index", "BeslemeNoktasi", null, new { @class = "btn btn-light" })
         </div>
     </div>
     <div class="hero-meter" title="Dolu nokta oranı">
@@ -68,21 +68,21 @@
         </div>
 
         <div class="section-head">
-            <h2>Son Yaralı Hayvan Bildirimleri</h2>
-            @Html.ActionLink("Tümünü gör →", "Index", "YaraliBildirimi", null, new { @class = "link" })
+            <h2>Son Besleme Fotoğrafları</h2>
+            @Html.ActionLink("Tümünü gör →", "Index", "BeslemeKaydi", null, new { @class = "link" })
         </div>
-        @if (Model.SonBildirimler.Any())
+        @if (Model.SonFotograflar.Any())
         {
             <div class="card-grid">
-                @foreach (var bildirim in Model.SonBildirimler)
+                @foreach (var kayit in Model.SonFotograflar)
                 {
-                    @await Html.PartialAsync("_BildirimKarti", bildirim)
+                    @await Html.PartialAsync("_FotografKarti", kayit)
                 }
             </div>
         }
         else
         {
-            <div class="empty-state"><div class="empty-icon">💚</div><p>Açık bildirim yok.</p></div>
+            <div class="empty-state"><div class="empty-icon">📷</div><p>Henüz fotoğraf yok. Besle derken ilk fotoğrafı sen ekle!</p></div>
         }
     </div>
 
@@ -104,9 +104,9 @@
         </section>
 
         <section class="panel panel-accent">
-            <h3 class="panel-title">Açık bildirim: @Model.AcikBildirimSayisi</h3>
-            <p class="small">Yaralı bir hayvan gördüysen yerini ve durumunu bildir, bölgedeki gönüllüler haberdar olsun.</p>
-            @Html.ActionLink("Bildir", "Ekle", "YaraliBildirimi", null, new { @class = "btn btn-light btn-sm" })
+            <h3 class="panel-title">📷 Fotoğraf ekle</h3>
+            <p class="small">Kabı doldurunca fotoğrafını da ekle, diğer gönüllüler noktanın son hâlini görsün.</p>
+            @Html.ActionLink("Besle", "Ekle", "BeslemeKaydi", null, new { @class = "btn btn-light btn-sm" })
         </section>
     </aside>
 </div>

@@ -51,7 +51,6 @@ public class GonulluController : Controller
         }
 
         _depo.GonulluEkle(model);
-        // Rol formdan değil, veritabanından okunur
         await HttpContext.OturumAcAsync(_depo.GonulluGetir(model.Id)!, beniHatirla: false);
         TempData["Basari"] = $"Aramıza hoş geldin {model.AdSoyad}! 🐾";
         return RedirectToAction(nameof(Index));

@@ -39,6 +39,11 @@
                             {
                                 <p class="note">“@k.Not”</p>
                             }
+                            @if (k.FotografVar)
+                            {
+                                var foto = Url.Action("Foto", "BeslemeKaydi", new { id = k.Id });
+                                <a href="@foto"><img class="photo-timeline" src="@foto" alt="@k.GonulluAdi tarafından eklenen fotoğraf" loading="lazy" /></a>
+                            }
                         </li>
                     }
                 </ul>
@@ -53,6 +58,11 @@
     <aside class="sidebar">
         <section class="panel">
             <h3 class="panel-title">Bilgiler</h3>
+            @if (n.FotografVar)
+            {
+                var noktaFoto = Url.Action("Foto", "BeslemeNoktasi", new { id = n.Id });
+                <a href="@noktaFoto"><img class="photo-point" src="@noktaFoto" alt="@n.Ad fotoğrafı" /></a>
+            }
             <dl class="info-list">
                 <dt>Tür</dt><dd>@n.Tur.GorunenAd()</dd>
                 <dt>Son doldurma</dt><dd>@(n.SonDoldurmaTarihi?.ToString("dd.MM.yyyy HH:mm") ?? "—") <span class="muted small">(@GorunumYardimcisi.GecenSure(n.SonDoldurmaTarihi))</span></dd>

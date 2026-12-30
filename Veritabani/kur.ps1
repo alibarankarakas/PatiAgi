@@ -1,7 +1,4 @@
-﻿# Pati Ağı veritabanını kurar ve siteyi ona bağlar.
-#   .\kur.ps1             ilk kurulum
-#   .\kur.ps1 -Sifirla    veritabanını ve içindeki TÜM kayıtları silip yeniden kurar
-param(
+﻿param(
     [switch]$Sifirla,
     [string]$Sunucu = 'localhost',
     [int]$Port = 5432,
@@ -30,19 +27,17 @@ try {
         Calistir 'postgres' @('-c', 'DROP ROLE IF EXISTS patiagi_web, patiagi_uygulama, patiagi_gonullu, patiagi_yonetici, patiagi_sahip')
     }
 
-    # Web kullanıcısına rastgele parola üretilir; hiçbir proje dosyasına yazılmaz.
     $bayt = New-Object byte[] 24
     [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bayt)
     $webSifre = ($bayt | ForEach-Object { $_.ToString('x2') }) -join ''
     $env:PATIAGI_WEB_SIFRE = $webSifre
 
     Calistir 'postgres' @('-f', "$PSScriptRoot\01_veritabani_ve_roller.sql")
-    foreach ($dosya in '02_tablolar', '03_fonksiyonlar', '04_prosedurler', '05_viewler', '06_indeksler', '07_yetkiler', '10_uyelik', '12_profil_ve_sifre') {
+    foreach ($dosya in '02_tablolar', '03_fonksiyonlar', '04_prosedurler', '05_viewler', '06_indeksler', '07_yetkiler', '10_uyelik', '12_profil_ve_sifre', '13_fotograf', '15_nokta_fotografi') {
         Write-Host "  $dosya.sql"
         Calistir 'patiagi' @('-1', '-f', "$PSScriptRoot\$dosya.sql")
     }
 
-    # Eski SQLite sürümündeki kayıtlar (yalnızca bu bilgisayarda, GitHub'a gönderilmez)
     $eski = "$PSScriptRoot\yerel\eski_veriler.sql"
     if (Test-Path $eski) {
         Write-Host '  eski kayıtlar aktarılıyor'

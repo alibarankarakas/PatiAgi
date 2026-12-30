@@ -22,6 +22,7 @@
                     <th>Nokta</th>
                     <th>Ne koydu?</th>
                     <th>Not</th>
+                    <th>Fotoğraf</th>
                     <th>Zaman</th>
                 </tr>
             </thead>
@@ -36,6 +37,24 @@
                             @if (k.SuKonuldu) { <span class="chip">💧 Su</span> }
                         </td>
                         <td data-label="Not">@(string.IsNullOrWhiteSpace(k.Not) ? "—" : k.Not)</td>
+                        <td data-label="Fotoğraf">
+                            @if (k.FotografVar)
+                            {
+                                var foto = Url.Action("Foto", "BeslemeKaydi", new { id = k.Id });
+                                <a href="@foto"><img class="photo-thumb" src="@foto" alt="@k.BeslemeNoktasiAdi besleme fotoğrafı" loading="lazy" /></a>
+                                if (User.IsInRole(Oturum.Admin))
+                                {
+                                    using (Html.BeginForm("FotoSil", "BeslemeKaydi", new { id = k.Id }, FormMethod.Post, true, new { onsubmit = "return confirm('Fotoğraf kalıcı olarak silinsin mi?')" }))
+                                    {
+                                        <button type="submit" class="btn btn-outline btn-sm" title="Fotoğrafı sil">🗑️</button>
+                                    }
+                                }
+                            }
+                            else
+                            {
+                                <text>—</text>
+                            }
+                        </td>
                         <td data-label="Zaman"><span title="@k.Tarih.ToString("dd.MM.yyyy HH:mm")">@GorunumYardimcisi.GecenSure(k.Tarih)</span></td>
                     </tr>
                 }

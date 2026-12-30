@@ -84,7 +84,6 @@ public class HesapController : Controller
                 return ProfilSayfasi(model);
         }
 
-        // Ad ya da parola değişmiş olabilir; bu tarayıcıdaki oturum yeni bilgilerle sürer
         var oturum = await HttpContext.AuthenticateAsync();
         await HttpContext.OturumAcAsync(_depo.GonulluGetir(uyeId)!, oturum.Properties?.IsPersistent ?? false);
         TempData["Basari"] = "Bilgilerin güncellendi.";
@@ -106,7 +105,6 @@ public class HesapController : Controller
     {
         if (!ModelState.IsValid) return View(model);
 
-        // Adres istekten değil ayardan alınır; yoksa sahte Host başlığıyla bağlantı başka siteye yönlendirilebilir
         var siteAdresi = _ayarlar["SiteAdresi"]?.TrimEnd('/');
         if (!_ePosta.Hazir || string.IsNullOrEmpty(siteAdresi))
         {
@@ -132,7 +130,6 @@ public class HesapController : Controller
             }
         }
 
-        // E-postanın kayıtlı olup olmadığı belli edilmez
         TempData["Basari"] = "Bu e-posta kayıtlıysa parola yenileme bağlantısı gönderildi. Gelen kutunu ve spam klasörünü kontrol et.";
         return RedirectToAction(nameof(Giris));
     }

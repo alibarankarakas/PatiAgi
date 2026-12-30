@@ -41,6 +41,16 @@ public class BeslemeNoktasiController : Controller
         });
     }
 
+    [ResponseCache(Duration = 300, Location = ResponseCacheLocation.Client)]
+    public IActionResult Foto(int id)
+    {
+        var fotograf = _depo.NoktaFotografiGetir(id);
+        if (fotograf is null) return NotFound();
+
+        Response.Headers["X-Content-Type-Options"] = "nosniff";
+        return File(fotograf.Icerik, fotograf.Tur);
+    }
+
     [HttpGet]
     [Authorize]
     public IActionResult Ekle()
@@ -54,8 +64,9 @@ public class BeslemeNoktasiController : Controller
     [ValidateAntiForgeryToken]
     public IActionResult Ekle(BeslemeNoktasi model)
     {
-        ModelState.Remove(nameof(model.EkleyenGonullu)); // Ad formdan değil, oturumdan gelir
+        ModelState.Remove(nameof(model.EkleyenGonullu));
         model.EkleyenGonullu = User.Identity!.Name!;
+        var fotograf = ModelState.FotografiOku(nameof(model.Fotograf), model.Fotograf);
 
         if (!ModelState.IsValid)
         {
@@ -63,7 +74,7 @@ public class BeslemeNoktasiController : Controller
             return View(model);
         }
 
-        _depo.NoktaEkle(model, User.UyeId());
+        _depo.NoktaEkle(model, User.UyeId(), fotograf?.Tur, fotograf?.Icerik);
         TempData["Basari"] = $"\"{model.Ad}\" besleme noktası eklendi. Teşekkürler {model.EkleyenGonullu}!";
         return RedirectToAction(nameof(Detay), new { id = model.Id });
     }
@@ -86,7 +97,7 @@ public class BeslemeNoktasiController : Controller
     public IActionResult Duzenle(int id, BeslemeNoktasi model)
     {
         if (id != model.Id) return BadRequest();
-        ModelState.Remove(nameof(model.EkleyenGonullu)); // İlk ekleyen kişi değişmez
+        ModelState.Remove(nameof(model.EkleyenGonullu));
 
         if (!ModelState.IsValid)
         {

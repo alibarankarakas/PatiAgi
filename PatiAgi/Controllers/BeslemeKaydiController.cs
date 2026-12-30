@@ -28,7 +28,7 @@ public class BeslemeKaydiController : Controller
     [ValidateAntiForgeryToken]
     public IActionResult Ekle(BeslemeKaydi model)
     {
-        ModelState.Remove(nameof(model.GonulluAdi)); // Ad formdan değil, oturumdan gelir
+        ModelState.Remove(nameof(model.GonulluAdi));
         model.GonulluAdi = User.Identity!.Name!;
 
         if (!model.MamaKonuldu && !model.SuKonuldu)
@@ -37,15 +37,38 @@ public class BeslemeKaydiController : Controller
         if (model.BeslemeNoktasiId > 0 && _depo.NoktaGetir(model.BeslemeNoktasiId) is null)
             ModelState.AddModelError(nameof(model.BeslemeNoktasiId), "Seçilen nokta bulunamadı.");
 
+        var fotograf = ModelState.FotografiOku(nameof(model.Fotograf), model.Fotograf);
+
         if (!ModelState.IsValid)
         {
             NoktalariDoldur(model.BeslemeNoktasiId);
             return View(model);
         }
 
-        _depo.BeslemeKaydiEkle(model, User.UyeId());
+        _depo.BeslemeKaydiEkle(model, User.UyeId(), fotograf?.Tur, fotograf?.Icerik);
         TempData["Basari"] = $"Eline sağlık {model.GonulluAdi}! \"{model.BeslemeNoktasiAdi}\" tekrar yeşile döndü.";
         return RedirectToAction("Detay", "BeslemeNoktasi", new { id = model.BeslemeNoktasiId });
+    }
+
+    [ResponseCache(Duration = 300, Location = ResponseCacheLocation.Client)]
+    public IActionResult Foto(int id)
+    {
+        var fotograf = _depo.FotografGetir(id);
+        if (fotograf is null) return NotFound();
+
+        Response.Headers["X-Content-Type-Options"] = "nosniff";
+        return File(fotograf.Icerik, fotograf.Tur);
+    }
+
+    [HttpPost]
+    [Authorize(Roles = Oturum.Admin)]
+    [ValidateAntiForgeryToken]
+    public IActionResult FotoSil(int id)
+    {
+        if (!_depo.FotografSil(id)) return NotFound();
+
+        TempData["Basari"] = "Fotoğraf silindi, besleme kaydı duruyor.";
+        return RedirectToAction(nameof(Index));
     }
 
     private void NoktalariDoldur(int? secili) =>

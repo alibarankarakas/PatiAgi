@@ -1,6 +1,12 @@
 @model BeslemeNoktasi
 
 <article class="card point-card status-@Model.DurumCss">
+    @if (Model.FotografVar)
+    {
+        <a href="@Url.Action("Detay", "BeslemeNoktasi", new { id = Model.Id })">
+            <img class="photo-point" src="@Url.Action("Foto", "BeslemeNoktasi", new { id = Model.Id })" alt="@Model.Ad fotoğrafı" loading="lazy" />
+        </a>
+    }
     <div class="point-card-head">
         <h3>@Model.Ad</h3>
         <span class="badge badge-@Model.DurumCss">@Model.Durum.GorunenAd()</span>

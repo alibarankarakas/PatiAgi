@@ -9,7 +9,7 @@
 </div>
 
 <div class="form-layout">
-    @using (Html.BeginForm("Ekle", "BeslemeKaydi", FormMethod.Post, new { @class = "form-card" }))
+    @using (Html.BeginForm("Ekle", "BeslemeKaydi", FormMethod.Post, new { @class = "form-card", enctype = "multipart/form-data" }))
     {
         @Html.ValidationSummary(true, "", new { @class = "validation-summary" })
 
@@ -31,6 +31,14 @@
                     <span>💧 @Html.DisplayNameFor(m => m.SuKonuldu)</span>
                 </label>
             </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.Fotograf)
+            @Html.TextBoxFor(m => m.Fotograf, new { @class = "form-control", type = "file", accept = "image/jpeg,image/png", data_foto = "" })
+            <p class="muted small">📷 Dolu kabın ya da patilerin JPG/PNG fotoğrafı. Sitede herkes görür; içindeki konum bilgisi silinir.</p>
+            @Html.ValidationMessageFor(m => m.Fotograf, "", new { @class = "field-error" })
+            <img class="photo-preview" data-foto-onizleme alt="Seçilen fotoğraf" hidden />
         </div>
 
         <div class="form-group">

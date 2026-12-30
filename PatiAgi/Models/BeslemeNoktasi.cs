@@ -52,6 +52,11 @@ public class BeslemeNoktasi
     [Display(Name = "Kabı şu an doldurdum")]
     public bool SimdiDolduruldu { get; set; }
 
+    [Display(Name = "Fotoğraf (isteğe bağlı)")]
+    public IFormFile? Fotograf { get; set; }
+
+    public bool FotografVar { get; set; }
+
     public DateTime EklenmeTarihi { get; set; } = DateTime.Now;
     public DateTime? SonDoldurmaTarihi { get; set; }
 

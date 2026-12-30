@@ -25,7 +25,14 @@ public class BeslemeKaydi
     [StringLength(200, ErrorMessage = "En fazla 200 karakter.")]
     public string? Not { get; set; }
 
+    [Display(Name = "Fotoğraf (isteğe bağlı)")]
+    public IFormFile? Fotograf { get; set; }
+
+    public bool FotografVar { get; set; }
+
     public DateTime Tarih { get; set; } = DateTime.Now;
 
     public string BeslemeNoktasiAdi { get; set; } = "";
 }
+
+public record KayitFotografi(string Tur, byte[] Icerik);

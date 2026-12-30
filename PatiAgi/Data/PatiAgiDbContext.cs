@@ -3,14 +3,12 @@ using PatiAgi.Models;
 
 namespace PatiAgi.Data;
 
-// Site tablolara doğrudan erişemez: view'lerden okur, yazma işlemleri VeriDeposu'nda prosedür çağırır.
 public class PatiAgiDbContext : DbContext
 {
     public PatiAgiDbContext(DbContextOptions<PatiAgiDbContext> options) : base(options) { }
 
     public DbSet<BeslemeNoktasi> BeslemeNoktalari => Set<BeslemeNoktasi>();
     public DbSet<BeslemeKaydi> BeslemeKayitlari => Set<BeslemeKaydi>();
-    public DbSet<YaraliBildirimi> YaraliBildirimleri => Set<YaraliBildirimi>();
     public DbSet<Gonullu> Gonulluler => Set<Gonullu>();
 
     protected override void ConfigureConventions(ModelConfigurationBuilder ayarlar) =>
@@ -22,6 +20,7 @@ public class PatiAgiDbContext : DbContext
         {
             e.ToView("vw_nokta_durumlari");
             e.Ignore(n => n.SimdiDolduruldu);
+            e.Ignore(n => n.Fotograf);
             e.Property(n => n.Id).HasColumnName("nokta_id");
             e.Property(n => n.Ad).HasColumnName("ad");
             e.Property(n => n.Ilce).HasColumnName("ilce");
@@ -31,11 +30,13 @@ public class PatiAgiDbContext : DbContext
             e.Property(n => n.EkleyenGonullu).HasColumnName("ekleyen");
             e.Property(n => n.EklenmeTarihi).HasColumnName("eklenme_tarihi");
             e.Property(n => n.SonDoldurmaTarihi).HasColumnName("son_doldurma_tarihi");
+            e.Property(n => n.FotografVar).HasColumnName("fotograf_var");
         });
 
         modelBuilder.Entity<BeslemeKaydi>(e =>
         {
             e.ToView("vw_besleme_gecmisi");
+            e.Ignore(k => k.Fotograf);
             e.Property(k => k.Id).HasColumnName("kayit_id");
             e.Property(k => k.BeslemeNoktasiId).HasColumnName("nokta_id");
             e.Property(k => k.BeslemeNoktasiAdi).HasColumnName("nokta_adi");
@@ -44,21 +45,7 @@ public class PatiAgiDbContext : DbContext
             e.Property(k => k.SuKonuldu).HasColumnName("su_konuldu");
             e.Property(k => k.Not).HasColumnName("aciklama");
             e.Property(k => k.Tarih).HasColumnName("tarih");
-        });
-
-        modelBuilder.Entity<YaraliBildirimi>(e =>
-        {
-            e.ToView("vw_bildirim_maskeli");
-            e.Property(b => b.Id).HasColumnName("bildirim_id");
-            e.Property(b => b.Hayvan).HasColumnName("hayvan").HasConversion<string>();
-            e.Property(b => b.Ciddiyet).HasColumnName("ciddiyet").HasConversion<string>();
-            e.Property(b => b.Aciklama).HasColumnName("aciklama");
-            e.Property(b => b.Ilce).HasColumnName("ilce");
-            e.Property(b => b.KonumTarifi).HasColumnName("konum_tarifi");
-            e.Property(b => b.BildirenKisi).HasColumnName("bildiren");
-            e.Property(b => b.BildirenTelefon).HasColumnName("telefon");
-            e.Property(b => b.Durum).HasColumnName("durum").HasConversion<string>();
-            e.Property(b => b.BildirimTarihi).HasColumnName("bildirim_tarihi");
+            e.Property(k => k.FotografVar).HasColumnName("fotograf_var");
         });
 
         modelBuilder.Entity<Gonullu>(e =>

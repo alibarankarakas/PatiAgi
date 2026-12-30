@@ -29,7 +29,6 @@ public class ProfilFormu : Gonullu
     public string? YeniSifreTekrar { get; set; }
 }
 
-// sp_gonullu_guncelle prosedürünün döndürdüğü değerler
 public enum ProfilSonucu
 {
     EPostaKullaniliyor = -2,
@@ -81,6 +80,5 @@ public class GirisFormu
     [Display(Name = "Beni hatırla")]
     public bool BeniHatirla { get; set; }
 
-    // Giriş gerektiren sayfadan gelindiyse girişten sonra oraya dönülür.
     public string? DonusAdresi { get; set; }
 }

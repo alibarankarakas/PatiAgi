@@ -9,8 +9,6 @@ public interface IEPostaGonderici
     Task GonderAsync(string alici, string konu, string metin);
 }
 
-// SMTP bilgileri "dotnet user-secrets" içinde durur: EPosta:Sunucu, EPosta:Port, EPosta:Kullanici, EPosta:Sifre.
-// Ayarlanmamışsa geliştirme ortamında ileti gönderilmez, terminale yazılır.
 public class EPostaGonderici : IEPostaGonderici
 {
     private readonly IConfiguration _ayarlar;
@@ -48,7 +46,6 @@ public class EPostaGonderici : IEPostaGonderici
             Subject = konu,
             Body = metin
         };
-        // SmtpClient.Timeout asenkron gönderimde geçerli değildir.
         using var sure = new CancellationTokenSource(TimeSpan.FromSeconds(20));
         await istemci.SendMailAsync(ileti, sure.Token);
     }

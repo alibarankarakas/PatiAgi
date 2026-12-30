@@ -29,7 +29,6 @@ public static class Oturum
             new AuthenticationProperties { IsPersistent = beniHatirla });
     }
 
-    // Silinen, rolü ya da parolası değişen üyenin açık oturumu hemen kapanır.
     public static async Task UyeyiDogrula(CookieValidatePrincipalContext context)
     {
         var depo = context.HttpContext.RequestServices.GetRequiredService<IVeriDeposu>();

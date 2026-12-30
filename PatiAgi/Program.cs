@@ -8,7 +8,6 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllersWithViews();
 
-// Parola depoya girmesin diye bağlantı bilgisi "dotnet user-secrets" içinde durur (Veritabani/kur.ps1 yazar).
 var baglanti = builder.Configuration.GetConnectionString("PatiAgi")
     ?? throw new InvalidOperationException("Veritabanı bağlantısı bulunamadı. Önce Veritabani/kur.ps1 dosyasını çalıştırın.");
 builder.Services.AddDbContext<PatiAgiDbContext>(options => options.UseNpgsql(baglanti));

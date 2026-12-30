@@ -1,5 +1,3 @@
--- 08: İndeksin etkisini ölçme. Geçici tablolarda çalışır, gerçek verilere dokunmaz.
--- "Execution Time" satırlarını karşılaştır.
 \set ON_ERROR_STOP on
 \pset pager off
 

@@ -4,10 +4,9 @@ public class AnaSayfaViewModel
 {
     public List<BeslemeNoktasi> Noktalar { get; set; } = new();
     public List<BeslemeKaydi> SonBeslemeKayitlari { get; set; } = new();
-    public List<YaraliBildirimi> SonBildirimler { get; set; } = new();
+    public List<BeslemeKaydi> SonFotograflar { get; set; } = new();
     public int GonulluSayisi { get; set; }
     public int BugunkuBeslemeSayisi { get; set; }
-    public int AcikBildirimSayisi { get; set; }
 }
 
 public class BeslemeNoktasiListeViewModel

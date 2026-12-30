@@ -1,7 +1,4 @@
-﻿# "The database cluster initialisation failed" hatasını giderir.
-# Neden: PostgreSQL, "Turkish_Türkiye" yerel ayar adındaki ü harfini kabul etmez. Burada "C" kullanılır;
-# Türkçe sıralama, patiagi veritabanında ICU tr-TR ile ayrıca sağlanır.
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 $kok = 'C:\Program Files\PostgreSQL\17'
 $veri = "$kok\data"
 $hizmet = 'postgresql-x64-17'

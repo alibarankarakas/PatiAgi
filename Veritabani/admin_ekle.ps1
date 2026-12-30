@@ -1,7 +1,5 @@
-﻿# Üyelik sistemini veritabanına ekler (eklenmemişse) ve seçilen üyeyi admin yapar.
-# Admin parolasını unutursan yeniden çalıştırıp yeni parola belirleyebilirsin.
-param(
-    [string]$EskiEPosta, # verilirse bu üyenin e-postası, yazılan yeni adresle değiştirilir
+﻿param(
+    [string]$EskiEPosta,
     [string]$Sunucu = 'localhost',
     [int]$Port = 5432,
     [string]$PsqlYolu = 'C:\Program Files\PostgreSQL\17\bin\psql.exe'
@@ -20,7 +18,7 @@ function ConvertTo-Base64([string]$Metin) { [Convert]::ToBase64String([Text.Enco
 
 try {
     $env:PGCLIENTENCODING = 'UTF8'
-    [Console]::OutputEncoding = New-Object Text.UTF8Encoding($false) # psql çıktısındaki Türkçe harfler için
+    [Console]::OutputEncoding = New-Object Text.UTF8Encoding($false)
     if (-not $env:PGPASSWORD) { $env:PGPASSWORD = Read-Gizli '1) PostgreSQL (postgres) parolan' }
 
     $varMi = Calistir @('-At', '-c', "SELECT 1 FROM information_schema.columns WHERE table_name = 'gonulluler' AND column_name = 'sifre_ozeti'")

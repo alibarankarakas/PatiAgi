@@ -1,10 +1,8 @@
--- 10: Üyelik, giriş ve admin rolü. 01-07'den sonra bir kez çalışır (kur.ps1 ya da admin_ekle.ps1 çalıştırır).
 \set ON_ERROR_STOP on
 SET ROLE patiagi_sahip;
 
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 
--- Parolanın kendisi değil, tuzlanmış bcrypt özeti saklanır. Özeti boş olan üye giriş yapamaz.
 ALTER TABLE gonulluler
     ADD COLUMN rol varchar(10) NOT NULL DEFAULT 'Uye',
     ADD COLUMN sifre_ozeti varchar(60),
@@ -20,7 +18,6 @@ FROM gonulluler g
 JOIN kisiler k ON k.kisi_id = g.kisi_id
 JOIN ilceler i ON i.ilce_id = g.ilce_id;
 
--- E-posta ve parola doğruysa üyenin numarasını, değilse NULL döndürür. Site parola özetini hiç görmez.
 CREATE FUNCTION fn_giris(p_eposta varchar, p_sifre varchar) RETURNS integer
 LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public, pg_temp AS $$
     SELECT gonullu_id FROM gonulluler
@@ -28,7 +25,6 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public, pg_temp AS $$
       AND sifre_ozeti = crypt(p_sifre, sifre_ozeti);
 $$;
 
--- Aşağıdaki prosedürler artık elle yazılan adı değil, giriş yapan üyenin numarasını alır.
 DROP PROCEDURE sp_gonullu_ekle(varchar, varchar, varchar, varchar, varchar, boolean, varchar, integer);
 DROP PROCEDURE sp_besleme_kaydi_ekle(integer, varchar, boolean, boolean, varchar, integer);
 DROP PROCEDURE sp_nokta_ekle(varchar, varchar, varchar, varchar, varchar, varchar, boolean, integer);
@@ -41,7 +37,6 @@ CREATE PROCEDURE sp_gonullu_ekle(
 LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, pg_temp AS $$
 DECLARE v_kisi_id integer := fn_kisi_bul_veya_ekle(p_ad_soyad);
 BEGIN
-    -- Aynı adı taşıyan başka bir gönüllü varsa bu yeni bir kişidir
     IF EXISTS (SELECT 1 FROM gonulluler WHERE kisi_id = v_kisi_id) THEN
         INSERT INTO kisiler (ad_soyad) VALUES (btrim(p_ad_soyad)) RETURNING kisi_id INTO v_kisi_id;
     END IF;
@@ -61,7 +56,6 @@ BEGIN
     INSERT INTO besleme_kayitlari (nokta_id, kisi_id, mama_konuldu, su_konuldu, aciklama)
     VALUES (p_nokta_id, (SELECT kisi_id FROM gonulluler WHERE gonullu_id = p_gonullu_id), p_mama, p_su, p_aciklama)
     RETURNING kayit_id INTO p_kayit_id;
-    -- son_doldurma_tarihi alanını tg_kayit_sonrasi tetikleyicisi günceller
 END;
 $$;
 
@@ -79,7 +73,6 @@ BEGIN
 END;
 $$;
 
--- Noktayı ilk ekleyen kişi düzenlemeyle değişmez
 CREATE PROCEDURE sp_nokta_guncelle(
     p_nokta_id integer, p_ad varchar, p_ilce varchar, p_adres varchar, p_tur varchar, p_notlar varchar,
     p_simdi_dolduruldu boolean,
@@ -98,7 +91,6 @@ BEGIN
 END;
 $$;
 
--- Admin hesabı silinemez; böylece site yöneticisiz kalmaz
 CREATE OR REPLACE PROCEDURE sp_gonullu_sil(p_gonullu_id integer, INOUT p_silinen integer DEFAULT NULL)
 LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, pg_temp AS $$
 BEGIN

@@ -25,9 +25,13 @@ public class VeriDeposu : IVeriDeposu
     public BeslemeNoktasi? NoktaGetir(int id) =>
         _db.BeslemeNoktalari.AsNoTracking().FirstOrDefault(n => n.Id == id);
 
-    public void NoktaEkle(BeslemeNoktasi nokta, int uyeId) =>
+    public void NoktaEkle(BeslemeNoktasi nokta, int uyeId, string? fotografTuru, byte[]? fotograf) =>
         nokta.Id = ProsedurCagir("sp_nokta_ekle", nokta.Ad, nokta.Ilce, nokta.Adres, nokta.Tur.ToString(),
-            nokta.Notlar, uyeId, nokta.SimdiDolduruldu);
+            nokta.Notlar, uyeId, nokta.SimdiDolduruldu, fotografTuru, fotograf);
+
+    public KayitFotografi? NoktaFotografiGetir(int noktaId) =>
+        _db.Database.SqlQuery<KayitFotografi>(
+            $"SELECT tur AS \"Tur\", icerik AS \"Icerik\" FROM fn_nokta_fotografi({noktaId})").SingleOrDefault();
 
     public bool NoktaGuncelle(BeslemeNoktasi nokta) =>
         ProsedurCagir("sp_nokta_guncelle", nokta.Id, nokta.Ad, nokta.Ilce, nokta.Adres, nokta.Tur.ToString(),
@@ -42,25 +46,19 @@ public class VeriDeposu : IVeriDeposu
            .OrderByDescending(k => k.Tarih)
            .ToList();
 
-    public void BeslemeKaydiEkle(BeslemeKaydi kayit, int uyeId)
+    public void BeslemeKaydiEkle(BeslemeKaydi kayit, int uyeId, string? fotografTuru, byte[]? fotograf)
     {
         kayit.Id = ProsedurCagir("sp_besleme_kaydi_ekle", kayit.BeslemeNoktasiId, uyeId,
-            kayit.MamaKonuldu, kayit.SuKonuldu, kayit.Not);
+            kayit.MamaKonuldu, kayit.SuKonuldu, kayit.Not, fotografTuru, fotograf);
         kayit.BeslemeNoktasiAdi = NoktaGetir(kayit.BeslemeNoktasiId)?.Ad ?? "";
     }
 
+    public KayitFotografi? FotografGetir(int kayitId) =>
+        _db.Database.SqlQuery<KayitFotografi>(
+            $"SELECT tur AS \"Tur\", icerik AS \"Icerik\" FROM fn_kayit_fotografi({kayitId})").SingleOrDefault();
 
-    public List<YaraliBildirimi> BildirimleriGetir() =>
-        _db.YaraliBildirimleri.AsNoTracking().OrderByDescending(b => b.BildirimTarihi).ToList();
+    public bool FotografSil(int kayitId) => ProsedurCagir("sp_fotograf_sil", kayitId) > 0;
 
-    public YaraliBildirimi? BildirimGetir(int id) =>
-        _db.YaraliBildirimleri.AsNoTracking().FirstOrDefault(b => b.Id == id);
-
-    public void BildirimEkle(YaraliBildirimi bildirim) =>
-        bildirim.Id = ProsedurCagir("sp_bildirim_ekle", bildirim.Hayvan.ToString(), bildirim.Ciddiyet.ToString(),
-            bildirim.Aciklama, bildirim.Ilce, bildirim.KonumTarifi, bildirim.BildirenKisi, bildirim.BildirenTelefon);
-
-    public bool BildirimSil(int id) => ProsedurCagir("sp_bildirim_sil", id) > 0;
 
 
     public List<Gonullu> GonulluleriGetir() =>
@@ -84,7 +82,6 @@ public class VeriDeposu : IVeriDeposu
 
     public bool GonulluSil(int id) => ProsedurCagir("sp_gonullu_sil", id) > 0;
 
-    // View e-posta ve telefonu maskeler; üyenin kendi sayfası için gerçek değerler ayrıca okunur.
     public ProfilFormu? ProfilGetir(int id)
     {
         var uye = GonulluGetir(id);
@@ -119,7 +116,6 @@ public class VeriDeposu : IVeriDeposu
         ProsedurCagir("sp_sifre_sifirla", jeton, yeniSifre) > 0;
 
 
-    // Prosedürlerin son parametresi INOUT'tur: yeni kaydın numarasını ya da etkilenen satır sayısını döndürür.
     private int ProsedurCagir(string prosedur, params object?[] degerler)
     {
         var parametreler = degerler
@@ -133,7 +129,7 @@ public class VeriDeposu : IVeriDeposu
         parametreler.Add(sonuc);
 
         var yerler = string.Join(", ", parametreler.Select(p => "@" + p.ParameterName));
-#pragma warning disable EF1002 // Prosedür adı koddan gelir; kullanıcı verisi yalnızca parametrelerle gönderilir.
+#pragma warning disable EF1002
         _db.Database.ExecuteSqlRaw($"CALL {prosedur}({yerler})", parametreler);
 #pragma warning restore EF1002
         return (int)sonuc.Value!;

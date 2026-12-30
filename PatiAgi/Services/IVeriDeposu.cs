@@ -8,17 +8,15 @@ public interface IVeriDeposu
 
     List<BeslemeNoktasi> NoktalariGetir();
     BeslemeNoktasi? NoktaGetir(int id);
-    void NoktaEkle(BeslemeNoktasi nokta, int uyeId);
+    void NoktaEkle(BeslemeNoktasi nokta, int uyeId, string? fotografTuru, byte[]? fotograf);
+    KayitFotografi? NoktaFotografiGetir(int noktaId);
     bool NoktaGuncelle(BeslemeNoktasi nokta);
     bool NoktaSil(int id);
 
     List<BeslemeKaydi> BeslemeKayitlariniGetir(int? noktaId = null);
-    void BeslemeKaydiEkle(BeslemeKaydi kayit, int uyeId);
-
-    List<YaraliBildirimi> BildirimleriGetir();
-    YaraliBildirimi? BildirimGetir(int id);
-    void BildirimEkle(YaraliBildirimi bildirim);
-    bool BildirimSil(int id);
+    void BeslemeKaydiEkle(BeslemeKaydi kayit, int uyeId, string? fotografTuru, byte[]? fotograf);
+    KayitFotografi? FotografGetir(int kayitId);
+    bool FotografSil(int kayitId);
 
     List<Gonullu> GonulluleriGetir();
     Gonullu? GonulluGetir(int id);
